@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CardFlow | Credit Card Payment Gateway</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    header { background: #ffffff; border-bottom: 1px solid #e2e8f0; padding: 18px 8%; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; }
+    .logo { font-size: 1.35rem; font-weight: 700; color: #0f172a; letter-spacing: -0.5px; }
+    .logo span { color: #2563eb; }
+    .badge { font-size: 0.78rem; background: #eff6ff; color: #1d4ed8; padding: 5px 12px; border-radius: 999px; font-weight: 600; }
+    .hero { padding: 72px 8% 56px; max-width: 1100px; margin: 0 auto; text-align: center; }
+    .hero h1 { font-size: 2.6rem; line-height: 1.2; margin-bottom: 16px; letter-spacing: -1px; }
+    .hero p { font-size: 1.1rem; color: #475569; max-width: 680px; margin: 0 auto 28px; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; padding: 12px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; transition: 0.2s; }
+    .btn:hover { background: #1d4ed8; }
+    .btn-outline { background: transparent; color: #0f172a; border: 1px solid #cbd5e1; margin-left: 10px; }
+    .btn-outline:hover { background: #f1f5f9; }
+    .section { max-width: 1100px; margin: 0 auto; padding: 48px 8%; }
+    .section h2 { font-size: 1.65rem; margin-bottom: 8px; }
+    .section-sub { color: #64748b; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 20px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 22px; }
+    .card h3 { font-size: 1.05rem; margin-bottom: 8px; color: #0f172a; }
+    .card p { font-size: 0.92rem; color: #475569; }
+    .metric { font-size: 1.8rem; font-weight: 700; color: #2563eb; margin-bottom: 4px; }
+    .flow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: center; margin-top: 20px; }
+    .step { background: #ffffff; border: 1px solid #cbd5e1; padding: 12px 18px; border-radius: 8px; font-weight: 600; font-size: 0.9rem; }
+    .arrow { color: #64748b; font-weight: bold; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; overflow: hidden; }
+    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid #e2e8f0; font-size: 0.93rem; }
+    th { background: #f1f5f9; font-weight: 600; color: #334155; }
+    .status { font-size: 0.78rem; padding: 3px 10px; border-radius: 999px; font-weight: 600; background: #dcfce7; color: #166534; }
+    .status-p1 { background: #fef9c3; color: #854d0e; }
+    footer { text-align: center; padding: 32px 8%; color: #64748b; font-size: 0.88rem; border-top: 1px solid #e2e8f0; margin-top: 40px; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Card<span>Flow</span></div>
+    <div class="badge">Proposed Domain: cardflowpay.io</div>
+  </header>
+
+  <section class="hero">
+    <h1>Frictionless Credit Card Payments Built for High Success Rates</h1>
+    <p>A next-generation credit card payment gateway focused on low checkout drop-off, PCI-DSS compliant tokenization, and smart transaction routing. Created as a Product & Project Management Minor Project for Corizo.</p>
+    <a href="#roadmap" class="btn">View PM Roadmap</a>
+    <a href="#flow" class="btn btn-outline">Payment Lifecycle</a>
+  </section>
+
+  <section class="section">
+    <h2>Target Product KPIs</h2>
+    <p class="section-sub">Key metrics defined to measure gateway performance post-launch.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="metric">98.5%</div>
+        <h3>Authorization Rate</h3>
+        <p>Smart retry and issuer-specific routing to minimize false declines.</p>
+      </div>
+      <div class="card">
+        <div class="metric">&lt; 1.8s</div>
+        <h3>Average Latency</h3>
+        <p>End-to-end processing time from card submission to bank response.</p>
+      </div>
+      <div class="card">
+        <div class="metric">&lt; 0.5%</div>
+        <h3>Chargeback Ratio</h3>
+        <p>Automated fraud scoring and 3DS2 authentication checks.</p>
+      </div>
+      <div class="card">
+        <div class="metric">15%</div>
+        <h3>Lower Drop-Off</h3>
+        <p>One-click tokenized checkout for returning cardholders.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="flow">
+    <h2>Credit Card Payment Lifecycle</h2>
+    <p class="section-sub">Core transaction architecture managed across engineering, banking partners, and compliance.</p>
+    <div class="flow">
+      <div class="step">1. Initiate Checkout</div>
+      <div class="arrow">→</div>
+      <div class="step">2. Tokenize Card</div>
+      <div class="arrow">→</div>
+      <div class="step">3. 3DS2 Authenticate</div>
+      <div class="arrow">→</div>
+      <div class="step">4. Bank Authorize</div>
+      <div class="arrow">→</div>
+      <div class="step">5. Capture & Settle</div>
+    </div>
+  </section>
+
+  <section class="section" id="roadmap">
+    <h2>Product Roadmap & Feature Prioritization</h2>
+    <p class="section-sub">Phased rollout plan prioritized using MoSCoW methodology.</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Phase</th>
+          <th>Deliverable</th>
+          <th>Priority</th>
+          <th>Timeline</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Phase 1: Discovery</td>
+          <td>PRD, User Personas (Merchants & Cardholders), Risk Register</td>
+          <td><span class="status">Must Have</span></td>
+          <td>Weeks 1–2</td>
+        </tr>
+        <tr>
+          <td>Phase 2: Core MVP</td>
+          <td>Card Tokenization, 3DS2 Checkout UI, Sandbox API</td>
+          <td><span class="status">Must Have</span></td>
+          <td>Weeks 3–6</td>
+        </tr>
+        <tr>
+          <td>Phase 3: Compliance</td>
+          <td>PCI-DSS Audit, Fraud Rules Engine, Load Testing</td>
+          <td><span class="status">Must Have</span></td>
+          <td>Weeks 7–8</td>
+        </tr>
+        <tr>
+          <td>Phase 4: Scale</td>
+          <td>Merchant Analytics Dashboard & Smart Retry Routing</td>
+          <td><span class="status status-p1">Should Have</span></td>
+          <td>Weeks 9–12</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <strong>CardFlow (cardflowpay.io)</strong> · Corizo Minor Project: Creating a New Payment Gateway for Credit Cards · Product & Project Management by Shaik Jazaan Ahmed
+  </footer>
+
+</body>
+</html>
