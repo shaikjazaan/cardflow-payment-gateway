@@ -52,4 +52,281 @@
     .field input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 0.92rem; outline: none; transition: 0.2s; }
     .field input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37,99,235,0.12); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .demo-msg { margin-top: 12px; font-size: 0.8
+    .demo-msg { margin-top: 12px; font-size: 0.85rem; padding: 10px 12px; border-radius: 8px; display: none; font-weight: 600; }
+    .demo-msg.success { display: block; background: #dcfce7; color: #166534; }
+    .demo-msg.error { display: block; background: #fee2e2; color: #991b1b; }
+
+    /* Stats strip */
+    .stats { background: var(--bg-alt); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 36px 6%; }
+    .stats-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 24px; text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--text); letter-spacing: -0.5px; }
+    .stat-label { font-size: 0.88rem; color: var(--muted); }
+
+    /* Sections */
+    .section { max-width: 1180px; margin: 0 auto; padding: 72px 6%; }
+    .section-head { max-width: 640px; margin-bottom: 40px; }
+    .section-head h2 { font-size: 2rem; letter-spacing: -0.8px; margin-bottom: 10px; }
+    .section-head p { color: var(--muted); font-size: 1rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+    .card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 26px; transition: 0.2s; }
+    .card:hover { border-color: #cbd5e1; box-shadow: 0 10px 25px rgba(15,23,42,0.05); }
+    .icon-box { width: 40px; height: 40px; border-radius: 10px; background: #eff6ff; color: var(--primary); display: flex; align-items: center; justify-content: center; font-weight: 800; margin-bottom: 14px; font-size: 1.05rem; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Dark Dev Section */
+    .dark-band { background: var(--dark); color: #f8fafc; padding: 72px 6%; }
+    .dark-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 44px; align-items: center; }
+    .dark-inner h2 { font-size: 2rem; margin-bottom: 12px; letter-spacing: -0.6px; }
+    .dark-inner p { color: #94a3b8; margin-bottom: 20px; }
+    .dark-list { list-style: none; display: grid; gap: 10px; color: #cbd5e1; font-size: 0.93rem; }
+    pre { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 22px; overflow-x: auto; font-size: 0.84rem; line-height: 1.65; color: #e2e8f0; }
+    .kw { color: #60a5fa; } .str { color: #86efac; } .num { color: #fca5a5; }
+
+    /* Pricing */
+    .price-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 30px; }
+    .price-card.featured { border: 2px solid var(--primary); box-shadow: 0 12px 30px rgba(37,99,235,0.1); }
+    .price { font-size: 2.3rem; font-weight: 800; margin: 12px 0 6px; letter-spacing: -1px; }
+    .price span { font-size: 0.92rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin: 20px 0 24px; display: grid; gap: 9px; font-size: 0.9rem; color: var(--muted); }
+
+    /* Footer */
+    footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding: 48px 6% 28px; }
+    .footer-inner { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .footer-bottom { max-width: 1180px; margin: 20px auto 0; display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 0.84rem; color: var(--muted); gap: 10px; }
+
+    @media (max-width: 860px) {
+      .hero, .dark-inner { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 2.25rem; }
+      nav a:not(.nav-cta) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#" class="logo"><span class="logo-mark">C</span> CardFlow</a>
+    <nav>
+      <a href="#features">Features</a>
+      <a href="#developers">Developers</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#demo" class="nav-cta">Try Live Checkout</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <div class="pill">PCI-DSS Level 1 Ready · 3DS2 Supported</div>
+      <h1>Credit card payments engineered for higher approvals</h1>
+      <p>Accept Visa, Mastercard, Amex, and RuPay cards with intelligent routing, instant tokenization, and sub-2-second checkout latency built for modern businesses.</p>
+      <a href="#demo" class="btn">Test Checkout Demo</a>
+      <a href="#developers" class="btn btn-ghost">Explore API</a>
+      <div class="trust-row">
+        <span>✓ Zero Hidden Setup Fees</span>
+        <span>✓ T+1 Settlements</span>
+        <span>✓ 256-bit Encryption</span>
+      </div>
+    </div>
+
+    <div class="demo-box" id="demo">
+      <div class="demo-header">
+        <div>
+          <span>CardFlow Checkout Sandbox</span>
+          <div style="font-size:0.85rem;font-weight:700;color:#0f172a;">Order #CF-90421</div>
+        </div>
+        <div class="demo-amount">₹2,499.00</div>
+      </div>
+      <form id="payForm">
+        <div class="field">
+          <label>Cardholder Name</label>
+          <input type="text" id="cardName" placeholder="Aarav Sharma" required />
+        </div>
+        <div class="field">
+          <label>Card Number (Test Mode)</label>
+          <input type="text" id="cardNum" maxlength="19" placeholder="4242 4242 4242 4242" required />
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label>Expiry (MM/YY)</label>
+            <input type="text" id="cardExp" maxlength="5" placeholder="08/29" required />
+          </div>
+          <div class="field">
+            <label>CVV</label>
+            <input type="password" id="cardCvv" maxlength="4" placeholder="123" required />
+          </div>
+        </div>
+        <button type="submit" class="btn" style="width:100%;margin-top:6px;">Pay ₹2,499.00 Securely</button>
+        <div id="demoMsg" class="demo-msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stats-inner">
+      <div><div class="stat-num">98.5%</div><div class="stat-label">Target Authorization Rate</div></div>
+      <div><div class="stat-num">1.6s</div><div class="stat-label">Avg. Transaction Latency</div></div>
+      <div><div class="stat-num">99.99%</div><div class="stat-label">Gateway Uptime SLA</div></div>
+      <div><div class="stat-num">&lt;0.3%</div><div class="stat-label">Chargeback Rate</div></div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="section-head">
+      <h2>Everything you need to accept card payments at scale</h2>
+      <p>Designed from the ground up to reduce checkout drop-offs, eliminate false declines, and simplify compliance.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="icon-box">⚡</div>
+        <h3>Smart Issuer Routing</h3>
+        <p>Automatically routes transactions through the highest-converting acquiring bank and retries soft declines silently.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🔒</div>
+        <h3>Card Tokenization</h3>
+        <p>Replaces sensitive PAN data with encrypted network tokens so returning customers pay in a single tap.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🛡</div>
+        <h3>AI Fraud &amp; 3DS2 Engine</h3>
+        <p>Scores velocity, device fingerprint, and billing anomalies in real time before triggering 3D Secure authentication.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">📊</div>
+        <h3>Real-Time Analytics</h3>
+        <p>Track approval rates, issuer declines, settlement timelines, and dispute ratios from one unified merchant dashboard.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">💸</div>
+        <h3>Automated Refunds &amp; Disputes</h3>
+        <p>Issue instant full or partial refunds and respond to chargebacks with automated evidence packaging.</p>
+      </div>
+      <div class="card">
+        <div class="icon-box">🌐</div>
+        <h3>Multi-Currency Support</h3>
+        <p>Accept international credit cards in 100+ currencies with transparent FX rates and local settlement in INR.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark-band" id="developers">
+    <div class="dark-inner">
+      <div>
+        <h2>Built for developers, ready in minutes</h2>
+        <p>Clean REST APIs, webhooks, and drop-in checkout components so your engineering team can go live without touching raw card data.</p>
+        <ul class="dark-list">
+          <li>✓ Idempotent charge &amp; refund endpoints</li>
+          <li>✓ Real-time signed webhooks for capture &amp; settlement</li>
+          <li>✓ Sandbox keys with instant test card simulation</li>
+          <li>✓ Full SDK support for Node.js, Python &amp; React</li>
+        </ul>
+      </div>
+      <pre><code><span class="kw">const</span> response = <span class="kw">await</span> fetch(<span class="str">"https://api.cardflowpay.io/v1/charges"</span>, {
+  method: <span class="str">"POST"</span>,
+  headers: {
+    <span class="str">"Authorization"</span>: <span class="str">"Bearer cf_live_••••••••"</span>,
+    <span class="str">"Content-Type"</span>: <span class="str">"application/json"</span>
+  },
+  body: JSON.stringify({
+    amount: <span class="num">249900</span>,
+    currency: <span class="str">"INR"</span>,
+    payment_method: <span class="str">"tok_visa_4242"</span>,
+    capture: <span class="kw">true</span>,
+    three_ds: <span class="str">"auto"</span>
+  })
+});</code></pre>
+    </div>
+  </section>
+
+  <section class="section" id="pricing">
+    <div class="section-head">
+      <h2>Simple, transparent pricing</h2>
+      <p>No setup fees, no annual maintenance charges. Pay only when a credit card transaction succeeds.</p>
+    </div>
+    <div class="grid-3">
+      <div class="price-card">
+        <h3>Standard</h3>
+        <div class="price">1.95% <span>/ txn</span></div>
+        <p style="font-size:0.88rem;color:#64748b;">Ideal for startups and growing D2C brands.</p>
+        <ul class="price-list">
+          <li>✓ Domestic Visa, Mastercard &amp; RuPay</li>
+          <li>✓ Standard T+2 settlements</li>
+          <li>✓ Hosted checkout &amp; payment links</li>
+          <li>✓ Email &amp; dashboard support</li>
+        </ul>
+        <a href="#demo" class="btn btn-ghost" style="width:100%;text-align:center;margin:0;">Start with Standard</a>
+      </div>
+      <div class="price-card featured">
+        <h3>Growth</h3>
+        <div class="price">1.75% <span>/ txn</span></div>
+        <p style="font-size:0.88rem;color:#64748b;">Best for high-volume merchants scaling fast.</p>
+        <ul class="price-list">
+          <li>✓ Everything in Standard</li>
+          <li>✓ Fast T+1 settlements</li>
+          <li>✓ Smart retry &amp; issuer routing</li>
+          <li>✓ Network tokenization &amp; 1-click pay</li>
+        </ul>
+        <a href="#demo" class="btn" style="width:100%;text-align:center;">Choose Growth</a>
+      </div>
+      <div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <p style="font-size:0.88rem;color:#64748b;">Tailored rates for platforms &amp; marketplaces.</p>
+        <ul class="price-list">
+          <li>✓ Interchange++ pricing options</li>
+          <li>✓ Instant settlement availability</li>
+          <li>✓ Dedicated solutions architect</li>
+          <li>✓ Custom SLA &amp; risk rules</li>
+        </ul>
+        <a href="#demo" class="btn btn-ghost" style="width:100%;text-align:center;margin:0;">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="logo" style="margin-bottom:8px;"><span class="logo-mark">C</span> CardFlow</div>
+        <p style="font-size:0.88rem;color:#64748b;max-width:300px;">Modern credit card payment infrastructure built for speed, security, and higher conversions.</p>
+      </div>
+      <div style="font-size:0.88rem;color:#475569;display:flex;gap:32px;">
+        <div><strong>Product</strong><br>Features<br>Pricing<br>Sandbox</div>
+        <div><strong>Security</strong><br>PCI-DSS Level 1<br>3DS2 Auth<br>Tokenization</div>
+        <div><strong>Contact</strong><br>hello@cardflowpay.io<br>Bengaluru, India</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CardFlow Payments (cardflowpay.io). All rights reserved.</span>
+      <span>Product &amp; Project Management: Shaik Jazaan Ahmed</span>
+    </div>
+  </footer>
+
+  <script>
+    const cardInput = document.getElementById("cardNum");
+    cardInput.addEventListener("input", (e) => {
+      let val = e.target.value.replace(/\D/g, "").slice(0, 16);
+      e.target.value = val.replace(/(.{4})/g, "$1 ").trim();
+    });
+
+    const expInput = document.getElementById("cardExp");
+    expInput.addEventListener("input", (e) => {
+      let val = e.target.value.replace(/\D/g, "").slice(0, 4);
+      if (val.length >= 3) val = val.slice(0, 2) + "/" + val.slice(2);
+      e.target.value = val;
+    });
+
+    document.getElementById("payForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const num = cardInput.value.replace(/\s/g, "");
+      const msg = document.getElementById("demoMsg");
+      if (num.length < 13) {
+        msg.className = "demo-msg error";
+        msg.textContent = "Please enter a valid 13–16 digit card number.";
+        return;
+      }
+      msg.className = "demo-msg success";
+      msg.textContent = "✓ Payment Approved (Ref: CF-" + Math.floor(100000 + Math.random() * 900000) + ") · Authorized in 1.4s";
+    });
+  </script>
+</body>
+</html>
